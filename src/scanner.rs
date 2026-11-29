@@ -52,7 +52,7 @@ pub enum TokenType {
     Eof,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum Object {
     String(String),
     Number(f64),
@@ -70,6 +70,41 @@ impl fmt::Display for Object {
         }
     }
 }
+
+impl Object {
+    pub fn number(&self) -> Option<f64> {
+        if let Object::Number(n) = self {
+            return Some(*n);
+        }
+
+        None
+    }
+
+    pub fn string(&self) -> Option<String> {
+        if let Object::String(s) = self {
+            return Some(s.clone());
+        }
+
+        None
+    }
+
+    pub fn bool(&self) -> Option<bool> {
+        if let Object::Boolean(b) = self {
+            return Some(*b);
+        }
+
+        None
+    }
+
+    pub fn nil(&self) -> bool {
+        matches!(self, Object::Nil)
+    }
+
+    pub fn matches_type(&self, other: &Object) -> bool {
+        std::mem::discriminant(self) == std::mem::discriminant(other)
+    }
+}
+
 impl fmt::Display for TokenType {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         write!(f, "{:?}", self)
@@ -85,12 +120,12 @@ pub struct Token {
 }
 
 impl Token {
-    pub fn new(typ: TokenType, lexeme: String, line: usize, _object: Option<Object>) -> Self {
+    pub fn new(typ: TokenType, lexeme: String, line: usize, object: Option<Object>) -> Self {
         Token {
             typ,
             lexeme,
             line,
-            object: None,
+            object,
         }
     }
 }
@@ -151,6 +186,9 @@ impl Scanner {
             self.start = self.current;
             self.scan_token()?;
         }
+
+        self.tokens
+            .push(Token::new(TokenType::Eof, String::new(), self.line, None));
 
         Ok(&self.tokens)
     }

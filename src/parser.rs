@@ -161,7 +161,7 @@ impl Parser {
             }
         }
 
-        return false;
+        false
     }
 
     fn check(&mut self, typ: &TokenType) -> bool {
@@ -192,7 +192,7 @@ impl Parser {
         self.tokens.get(self.current - 1).unwrap().clone()
     }
 
-    fn synchronize(&mut self) {
+    pub fn synchronize(&mut self) {
         self.advance();
 
         while !self.is_at_end() {
