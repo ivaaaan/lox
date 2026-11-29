@@ -26,12 +26,11 @@ fn run(source: &[u8]) -> Result<(), Box<dyn Error>> {
 
     let mut parser = Parser::new(tokens);
 
-    let expr = parser.parse();
+    let expressions = parser.parse()?;
 
-    if let Some(v) = expr {
-        println!("expression: {}", v);
+    for expr in expressions {
         let interpreter = Interpreter::new();
-        let object = interpreter.eval(&v)?;
+        let object = interpreter.eval(&expr)?;
 
         println!("result: {}", object);
     }

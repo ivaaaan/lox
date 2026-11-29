@@ -18,8 +18,18 @@ impl Parser {
         }
     }
 
-    pub fn parse(&mut self) -> Option<Expr> {
-        self.expression().ok()
+    pub fn parse(&mut self) -> Result<Vec<Expr>> {
+        let mut expressions = Vec::new();
+
+        while !self.is_at_end() {
+            expressions.push(self.expression()?);
+            self.consume(
+                TokenType::Semicolon,
+                "expect ';' after expression.".to_string(),
+            )?;
+        }
+
+        Ok(expressions)
     }
 
     fn expression(&mut self) -> Result<Expr> {

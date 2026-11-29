@@ -71,40 +71,6 @@ impl fmt::Display for Object {
     }
 }
 
-impl Object {
-    pub fn number(&self) -> Option<f64> {
-        if let Object::Number(n) = self {
-            return Some(*n);
-        }
-
-        None
-    }
-
-    pub fn string(&self) -> Option<String> {
-        if let Object::String(s) = self {
-            return Some(s.clone());
-        }
-
-        None
-    }
-
-    pub fn bool(&self) -> Option<bool> {
-        if let Object::Boolean(b) = self {
-            return Some(*b);
-        }
-
-        None
-    }
-
-    pub fn nil(&self) -> bool {
-        matches!(self, Object::Nil)
-    }
-
-    pub fn matches_type(&self, other: &Object) -> bool {
-        std::mem::discriminant(self) == std::mem::discriminant(other)
-    }
-}
-
 impl fmt::Display for TokenType {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         write!(f, "{:?}", self)
