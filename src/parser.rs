@@ -19,17 +19,41 @@ impl Parser {
     }
 
     pub fn parse(&mut self) -> Result<Vec<Expr>> {
-        let mut expressions = Vec::new();
+        let mut statements = Vec::new();
 
         while !self.is_at_end() {
-            expressions.push(self.expression()?);
-            self.consume(
-                TokenType::Semicolon,
-                "expect ';' after expression.".to_string(),
-            )?;
+            statements.push(self.statement()?);
         }
 
-        Ok(expressions)
+        Ok(statements)
+    }
+
+    fn statement(&mut self) -> Result<Expr> {
+        if self.match_type(&[TokenType::Print]) {
+            return self.print_statement();
+        }
+
+        self.expression_statement()
+    }
+
+    fn print_statement(&mut self) -> Result<Expr> {
+        let value = self.expression()?;
+        self.consume(
+            TokenType::Semicolon,
+            "Expected ';' after value.".to_string(),
+        )?;
+
+        Ok(Expr::PrintStmt(Box::new(value)))
+    }
+
+    fn expression_statement(&mut self) -> Result<Expr> {
+        let value = self.expression()?;
+        self.consume(
+            TokenType::Semicolon,
+            "Expected ';' after value.".to_string(),
+        )?;
+
+        Ok(Expr::ExprStmt(Box::new(value)))
     }
 
     fn expression(&mut self) -> Result<Expr> {

@@ -77,6 +77,13 @@ impl Interpreter {
             }
             Expr::Grouping(e) => Ok(self.eval(e)?),
             Expr::Literal(o) => Ok(o.clone()),
+            Expr::ExprStmt(expr) => {
+                bail!("stmt not supported yet")
+            }
+            Expr::PrintStmt(expr) => {
+                println!("{}", self.eval(expr)?);
+                Ok(Object::Boolean(true))
+            }
         }
     }
 }

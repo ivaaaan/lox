@@ -30,9 +30,7 @@ fn run(source: &[u8]) -> Result<(), Box<dyn Error>> {
 
     for expr in expressions {
         let interpreter = Interpreter::new();
-        let object = interpreter.eval(&expr)?;
-
-        println!("result: {}", object);
+        interpreter.eval(&expr)?;
     }
 
     Ok(())

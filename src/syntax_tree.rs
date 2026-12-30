@@ -15,6 +15,8 @@ pub enum Expr {
     },
     Grouping(Box<Expr>),
     Literal(Object),
+    PrintStmt(Box<Expr>),
+    ExprStmt(Box<Expr>),
 }
 
 impl fmt::Display for Expr {
@@ -28,6 +30,8 @@ impl fmt::Display for Expr {
             Expr::Unary { operator, right } => write!(f, "{} {right}", operator.lexeme),
             Expr::Literal(obj) => write!(f, "{obj}"),
             Expr::Grouping(expr) => write!(f, "(group {expr})"),
+            Expr::ExprStmt(expr) => write!(f, "(expr_stmt {expr})"),
+            Expr::PrintStmt(expr) => write!(f, "(print_stmt {expr})"),
         }
     }
 }
